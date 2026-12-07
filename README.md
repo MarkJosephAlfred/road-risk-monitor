@@ -97,6 +97,7 @@ src/features.py   extract per-frame features for every clip (resumable)
 src/evaluate.py   clip-level run of the full pipeline, with category and split helpers
 src/train.py      score definition, 5-fold cross-validation, threshold selection
 src/benchmark.py  per-stage latency and end-to-end throughput
+tests/test_core.py  unit tests for letterbox, NMS, IoU, Kalman, TTC, scoring, event merging
 ```
 
 ## Run it
@@ -119,6 +120,12 @@ python -m src.benchmark
 
 `src/features.py` is resumable and time-boxed, so it can be run repeatedly until every clip
 is done without repeating work.
+
+The geometry and scoring code has unit tests that need no model and no video:
+
+```bash
+python tests/test_core.py
+```
 
 ## Limits I would state to a supervisor
 

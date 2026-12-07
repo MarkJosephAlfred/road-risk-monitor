@@ -48,3 +48,13 @@ The dataset labels whole clips, so the unit of evaluation is the clip. This is a
 than frame-level precision/recall and it is the strongest one the labels support. **Would change
 if:** a few hundred frames were annotated by hand around events, which would let the score be
 calibrated as a per-frame detector.
+
+## TTC is an instantaneous estimate, not a stopwatch
+
+`TTC = h / (dh/dt)` is exact for a single instant, but `h(t)` is not linear: as an object gets
+closer, its apparent height grows faster and faster. Fitting a straight line over an eight-sample
+window therefore lags the true time to collision, and the lag grows as the object approaches.
+The unit test in `tests/test_core.py` bounds that error at 30% on a synthetic approach and the
+score is used as a risk band with a hand-set threshold, never as a predicted impact time.
+**Would change if:** a calibrated camera made real distances available, at which point TTC would
+be computed from metric closing speed instead.
