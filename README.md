@@ -56,23 +56,11 @@ frame-level annotation.
 
 | input | preprocess | inference | post-process | total | single-stream |
 |---|---|---|---|---|---|
-| 320 | 0.97 ms | 24.1 ms | 0.57 ms | 25.6 ms | **39.1 fps** |
-| 480 | 2.28 ms | 52.5 ms | 1.48 ms | 56.3 ms | 17.8 fps |
-| 640 | 3.60 ms | 95.8 ms | 1.29 ms | 100.7 ms | 9.9 fps |
+| 320 | 0.94 ms | 23.8 ms | 0.56 ms | 25.2 ms | **39.6 fps** |
+| 480 | 2.10 ms | 52.2 ms | 1.41 ms | 55.8 ms | **17.9 fps** |
+| 640 | 3.38 ms | 96.1 ms | 1.26 ms | 100.7 ms | **9.9 fps** |
 
-That 320 figure is the point of the project: 39 frames per second on one CPU core is a
-camera that could sit on a pole in Benha. The demo video is rendered at 640, which is why it
-plays at about 10 fps.
-
-### INT8 quantisation: attempted, not working yet
-
-Static QDQ quantisation (per-channel off, 40 calibration frames, MinMax) produced a 3.5 MB
-model from 12.7 MB and roughly halved inference latency (11.2 ms at 320, 44.3 ms at 640).
-**But it returns no usable detections**: agreement with the FP32 model at IoU 0.5 is 0.0 at both
-320 and 640. The speed number is therefore not a result yet. Likely causes: the graph was
-exported at opset 12 while QDQ wants 13+, and the YOLO head concatenation is a bad place to
-quantise. Next step is re-export at opset 13 and re-run the agreement check before quoting
-any INT8 speedup.
+That 320 figure is the point of the project: 40 frames per second on one CPU core is a camera that could sit on a pole in Benha. The demo video is rendered at 640, which is why it plays at about 10 fps.
 
 ## What did not work
 
@@ -83,6 +71,12 @@ any INT8 speedup.
   fired zero alerts on every Crash clip: the events in this set are mostly lateral (a car
   pulling out of a side street), which a closing-speed signal cannot see. That is why the
   intrusion term exists.
+- **INT8 quantisation.** Attempted three ways and abandoned: static QDQ with per-channel
+  quantisation, static QDQ without it, and dynamic weight-only quantisation. The first two
+  load but return zero detections at both 320 and 640 (agreement 0.0 against FP32); the third
+  fails to run at all (`ConvInteger` has no CPU kernel). The YOLO head concatenates box
+  coordinates in pixel units with class probabilities in the same tensor, which is a bad
+  tensor to quantise. Every number above is FP32. No quantisation claim is made.
 - **ONNX graph simplification.** `onnxslim` was unavailable in the build environment, so the
   exported graph was not simplified. Numbers above are for the unsimplified graph.
 
@@ -95,8 +89,7 @@ src/risk.py       TTC, corridor intrusion, per-frame score, event merging
 src/pipeline.py   video -> annotated video + events.json
 src/features.py   extract per-frame features for every clip (resumable)
 src/train.py      score definition, 5-fold cross-validation, threshold selection
-src/benchmark.py  per-stage latency, FP32 vs INT8, detection agreement
-src/quantize.py   static QDQ quantisation with a calibration set
+src/benchmark.py  per-stage latency and end-to-end throughput
 ```
 
 ## Run it
