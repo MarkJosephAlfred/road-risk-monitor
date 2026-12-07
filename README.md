@@ -12,6 +12,13 @@ event labels exists.
 video -> YOLOv8n detection (ONNX) -> multi-object tracking -> risk score -> events + annotated video
 ```
 
+![A near miss in the demo clip](docs/demo_preview.gif)
+
+A near miss in the demo clip: the blue car pulls across the ego path, the track is scored 1.00
+and the alert fires at t = 5.1 s with a predicted time to collision of 1.5 s. Boxes are coloured
+by risk and the bar at the top left is the frame score. The full 11-second clip is
+`results/demo_near_miss.mp4`, downscaled to 960 px so GitHub plays it in the browser.
+
 ## What is measured, and on what
 
 **Evaluation set.** [QUT Australian Roads Dashcam Driving](https://huggingface.co/datasets/qutegocentric/Australian_Roads_Dashcam_Driving),
@@ -66,7 +73,7 @@ frame-level annotation.
 | 480 | 2.10 ms | 52.2 ms | 1.41 ms | 55.8 ms | **17.9 fps** |
 | 640 | 3.38 ms | 96.1 ms | 1.26 ms | 100.7 ms | **9.9 fps** |
 
-That 320 figure is the point of the project: 40 frames per second on one CPU core is a camera that could sit on a pole in Benha. The demo video is rendered at 640, which is why it plays at about 10 fps.
+That 320 figure is the point of the project: 40 frames per second on one CPU core is a camera that could sit on a pole in Benha. The demo video is rendered at 640, the slowest of the three sizes.
 
 ## What did not work
 

@@ -67,9 +67,11 @@ def draw_risk_frame(img, risks, frame_risk, corridor, fps, frame_index, dets, la
     cv2.fillPoly(overlay, [poly], (255, 255, 255))
     cv2.addWeighted(overlay, 0.06, img, 0.94, 0, img)
 
+    worst = max(risks, key=lambda r: r.score) if risks else None
     for r in risks:
         x1, y1, x2, y2 = [int(v) for v in r.box]
-        c = colour_for(r.score)
+        # the box that carries the frame's risk is drawn in the frame's colour
+        c = colour_for(frame_risk["max_risk"]) if r is worst else colour_for(r.score)
         cv2.rectangle(img, (x1, y1), (x2, y2), c, 2)
         label = f"#{r.track_id} {getattr(r, 'cls_name', r.cls)}"
         if np.isfinite(r.ttc) and r.ttc < 5:
