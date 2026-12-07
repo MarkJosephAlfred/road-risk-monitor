@@ -89,6 +89,7 @@ src/track.py      Kalman filter + two-stage IoU association (ByteTrack style)
 src/risk.py       TTC, corridor intrusion, per-frame score, event merging
 src/pipeline.py   video -> annotated video + events.json
 src/features.py   extract per-frame features for every clip (resumable)
+src/evaluate.py   clip-level run of the full pipeline, with category and split helpers
 src/train.py      score definition, 5-fold cross-validation, threshold selection
 src/benchmark.py  per-stage latency and end-to-end throughput
 ```
