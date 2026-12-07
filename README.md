@@ -20,6 +20,9 @@ by risk and the bar at the top left is the frame score. The full 11-second clip 
 [results/demo_near_miss.mp4](results/demo_near_miss.mp4) (1.1 MB, downloads rather than playing
 inline on GitHub, which is why the preview above exists).
 
+To reproduce the numbers on your own machine, or to run the detector on a GPU, see
+[tools/GPU_RUNS.md](tools/GPU_RUNS.md).
+
 ## What is measured, and on what
 
 **Evaluation set.** [QUT Australian Roads Dashcam Driving](https://huggingface.co/datasets/qutegocentric/Australian_Roads_Dashcam_Driving),
