@@ -17,7 +17,8 @@ video -> YOLOv8n detection (ONNX) -> multi-object tracking -> risk score -> even
 A near miss in the demo clip: the blue car pulls across the ego path, the track is scored 1.00
 and the alert fires at t = 5.1 s with a predicted time to collision of 1.5 s. Boxes are coloured
 by risk and the bar at the top left is the frame score. The full 11-second clip is
-`results/demo_near_miss.mp4`, downscaled to 960 px so GitHub plays it in the browser.
+[results/demo_near_miss.mp4](results/demo_near_miss.mp4) (1.1 MB, downloads rather than playing
+inline on GitHub, which is why the preview above exists).
 
 ## What is measured, and on what
 
