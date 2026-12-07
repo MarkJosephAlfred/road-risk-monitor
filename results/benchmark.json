@@ -1,0 +1,76 @@
+{
+  "hardware": {
+    "cpu_count": 1,
+    "gpu": false,
+    "note": "single vCPU container, no GPU"
+  },
+  "frames_used": 12,
+  "clip": "Near Crash_20260106_tUVzDyp65K4_000.mp4",
+  "runs": [
+    {
+      "size": 320,
+      "preprocess_ms": 0.97,
+      "inference_ms": 24.05,
+      "postprocess_ms": 0.57,
+      "total_ms": 25.59,
+      "fps_single_stream": 39.07,
+      "model_mb": 12.7,
+      "model": "fp32"
+    },
+    {
+      "size": 480,
+      "preprocess_ms": 2.28,
+      "inference_ms": 52.5,
+      "postprocess_ms": 1.48,
+      "total_ms": 56.27,
+      "fps_single_stream": 17.77,
+      "model_mb": 12.7,
+      "model": "fp32"
+    },
+    {
+      "size": 640,
+      "preprocess_ms": 3.6,
+      "inference_ms": 95.82,
+      "postprocess_ms": 1.29,
+      "total_ms": 100.7,
+      "fps_single_stream": 9.93,
+      "model_mb": 12.7,
+      "model": "fp32"
+    },
+    {
+      "size": 320,
+      "preprocess_ms": 1.24,
+      "inference_ms": 11.23,
+      "postprocess_ms": 0.3,
+      "total_ms": 12.77,
+      "fps_single_stream": 78.29,
+      "model_mb": 3.5,
+      "model": "int8"
+    },
+    {
+      "size": 480,
+      "preprocess_ms": 2.31,
+      "inference_ms": 25.43,
+      "postprocess_ms": 1.1,
+      "total_ms": 28.84,
+      "fps_single_stream": 34.68,
+      "model_mb": 3.5,
+      "model": "int8"
+    },
+    {
+      "size": 640,
+      "preprocess_ms": 3.55,
+      "inference_ms": 44.33,
+      "postprocess_ms": 0.96,
+      "total_ms": 48.84,
+      "fps_single_stream": 20.48,
+      "model_mb": 3.5,
+      "model": "int8"
+    }
+  ],
+  "int8_detection_agreement": {
+    "size_320": 0.0,
+    "size_640": 0.0,
+    "definition": "share of FP32 detections reproduced by INT8 at IoU>=0.5 with the same class"
+  }
+}

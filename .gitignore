@@ -1,0 +1,7 @@
+models/*.onnx
+models/*.pt
+data/
+results/clips/
+results/features/
+__pycache__/
+*.pyc
