@@ -16,8 +16,9 @@ video -> YOLOv8n detection (ONNX) -> multi-object tracking -> risk score -> even
 
 **Evaluation set.** [QUT Australian Roads Dashcam Driving](https://huggingface.co/datasets/qutegocentric/Australian_Roads_Dashcam_Driving),
 128 clips at 1280x720 / 60 fps, sorted by the dataset author into `Crash`, `Near Crash`,
-`Normal` and `Outliers`. 97 of them were processed here: 17 Crash, 64 Near Crash, 16 Normal.
-The remaining 11 Near Crash clips and 20 Outliers were not run.
+`Normal` and `Outliers`. All 128 were processed here: 17 Crash, 75 Near Crash, 16 Normal and
+20 Outliers. The 20 Outliers carry no label (the dataset author could not sort them), so they are
+excluded from every number below; 108 labelled clips remain.
 
 **Detection.** YOLOv8n, COCO-pretrained, exported to ONNX by me with dynamic height/width
 so one graph serves every input size. **I did not train it.** No mAP is reported because the
@@ -40,11 +41,11 @@ rate weighted by how large the box already is. Alert threshold 0.33, set on a de
 
 | | value |
 |---|---|
-| Clip-level ROC AUC, 5-fold cross-validation (97 clips, 81 positive / 16 negative) | **0.69** |
-| Near Crash clips that raise an alert (threshold 0.33) | **64%** (41/64) |
+| Clip-level ROC AUC, 5-fold cross-validation (108 clips, 92 positive / 16 negative) | **0.69** |
+| Near Crash clips that raise an alert (threshold 0.33) | **64%** (48/75) |
 | Crash clips that raise an alert | **47%** (8/17) |
 | Normal clips that raise a false alert | **25%** (4/16) |
-| Held-out split: recall / precision / false-alarm rate | 0.455 / 0.769 / 0.429 |
+| Held-out split: recall / precision / false-alarm rate | 0.50 / 0.80 / 0.43 |
 
 Read that as: it catches roughly two thirds of near misses and one in four normal drives
 triggers an alert. That is a usable prototype and a weak detector. The honest limit is that
@@ -64,8 +65,8 @@ That 320 figure is the point of the project: 40 frames per second on one CPU cor
 
 ## What did not work
 
-- **A logistic regression on the four features, cross-validated the same way: AUC 0.59.**
-  Worse than the hand-set rule on the same features, with 97 clips and 16 negatives. Not
+- **A logistic regression on the four features, cross-validated the same way: AUC 0.56.**
+  Worse than the hand-set rule on the same features, with 108 clips and 16 negatives. Not
   shipped. The weights are still printed by `src/train.py` for the record.
 - **TTC alone.** A first version alerted only on scale-growth TTC inside the ego corridor. It
   fired zero alerts on every Crash clip: the events in this set are mostly lateral (a car

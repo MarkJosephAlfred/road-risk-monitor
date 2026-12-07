@@ -38,6 +38,8 @@ def load(feature_dir: str):
         arr = np.load(npz)["feats"]
         if len(arr) == 0:
             continue
+        if meta["category"] not in POSITIVE | {"Normal"}:
+            continue          # Outliers carry no label: the dataset author could not sort them
         rows.append({"clip": meta["clip"], "category": meta["category"], "split": meta["split"],
                      "frames": meta["frames"], "duration_s": meta["duration_s"],
                      "x": [float(arr[:, i].max()) for i in range(len(FEATURES))],
