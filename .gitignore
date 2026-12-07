@@ -5,3 +5,6 @@ results/clips/
 results/features/
 __pycache__/
 *.pyc
+yolov8n.pt
+*.onnx
+models/

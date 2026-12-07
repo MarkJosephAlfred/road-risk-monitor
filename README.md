@@ -33,6 +33,13 @@ so one graph serves every input size. **I did not train it.** No mAP is reported
 dataset ships no bounding-box labels; detection quality is only measured indirectly through
 the tracking and event numbers below.
 
+**Egyptian scenes.** Since December 2026 the detector has also been run over the 971 openly
+licensed Egyptian road photographs in
+[egyptian-road-scene-dataset](https://github.com/MarkJosephAlfred/egyptian-road-scene-dataset),
+which carry vehicle boxes. That gives the detection stage a measured number for the first time.
+It is an agreement number, not an accuracy one, for the reason spelled out below. Full method
+and failure cases: [docs/results-egyptian.md](docs/results-egyptian.md).
+
 **Risk scoring.** Two geometric signals, both calibration-free:
 
 1. *Scale-growth TTC.* For a forward-facing camera an object of fixed height at distance `d`
@@ -65,6 +72,47 @@ triggers an alert. That is a usable prototype and a weak detector. The honest li
 clip-level labels are all this dataset has, so a "miss" may be a real failure of the score or
 a clip where the event was never in the ego camera's view; the two are not separable without
 frame-level annotation.
+
+### On Egyptian scenes
+
+971 Egyptian images, this repository's own ONNX detector (`src/detect.py`, the graph from
+`scripts/download_model.sh`), scored with the dataset repository's `tools/evaluate.py`
+unmodified: COCO AP, 101-point interpolation, conf 0.001, NMS IoU 0.7, `max_det` 300.
+
+| input | mAP@50 | mAP@50-95 | precision | recall |
+|---|---|---|---|---|
+| 640 | 0.529 | 0.383 | 0.649 | 0.487 |
+| 416 | 0.385 | 0.260 | 0.598 | 0.367 |
+| 320 | 0.302 | 0.198 | 0.521 | 0.303 |
+
+Per-class AP@50 at 640: car 0.713, motorcycle 0.570, bicycle 0.504, truck 0.462, bus 0.399.
+
+Read these as **agreement with a model, not accuracy**. The reference boxes are YOLOv8x output
+at `conf 0.15` and have not been hand-corrected, so what is measured is how closely a smaller
+model agrees with a larger one on Egyptian scenes. Against hand-drawn boxes these numbers would
+move, and probably down.
+
+The useful part is where the misses fall. At the confidence this pipeline runs (`0.25`), recall
+by reference box height is **0.226 under 24 px**, 0.436 at 24-48 px, 0.580 at 48-96, 0.697 at
+96-192 and 0.765 above 192. The first risk signal is apparent-height growth,
+`TTC = h/(dh/dt)`, which is only available while a vehicle is still small and far away, so the
+detector is weakest exactly where the risk score needs a stable track. Overall at that
+threshold, averaging the five classes, precision is 0.741 and recall 0.437, and 15 of the 971
+images come back with no detections at all.
+
+![Reference boxes and detections on a dense Cairo street](docs/egyptian-dense-traffic.png)
+
+Green is a reference box, red a detection at the deployed threshold. The near vehicles are all
+found; the far lanes and the rows of parked cars keep their reference box and lose their
+detection, which is the size effect above, visible in one frame.
+
+Two by-products worth having: the deployed ONNX path agrees with the PyTorch path it was
+exported from to within 0.003 mAP on the same images, so the export is not quietly worse; and
+the 320 px setting the latency table sells at 39.6 fps costs 43% of the mAP@50 available at 640
+(0.302 against 0.529).
+
+What this still cannot say is whether the alert rates above survive on Egyptian roads. That
+needs Egyptian video with near-miss labels, and none exists.
 
 ### Latency (single vCPU container, no GPU, ONNX Runtime CPU)
 
@@ -105,6 +153,8 @@ src/features.py   extract per-frame features for every clip (resumable)
 src/evaluate.py   clip-level run of the full pipeline, with category and split helpers
 src/train.py      score definition, 5-fold cross-validation, threshold selection
 src/benchmark.py  per-stage latency and end-to-end throughput
+scripts/eval_egyptian.py  run this detector over the Egyptian image set, resumable
+docs/results-egyptian.md  what it does on Egyptian roads, and what that means for the score
 tests/test_core.py  unit tests for letterbox, NMS, IoU, Kalman, TTC, scoring, event merging
 ```
 
@@ -137,9 +187,10 @@ python tests/test_core.py
 
 ## Limits I would state to a supervisor
 
-- No Egyptian footage has been run through this. Lighting, lane discipline, vehicle mix and
-  camera mounting all differ, and the thresholds were set on Australian suburban and highway
-  driving.
+- The alert rates above are Australian only. Egyptian stills have now been run through the
+  detector, but no Egyptian video with near-miss labels exists, so the risk score itself has
+  never been tested on Egyptian driving, and every threshold was set on Australian suburban and
+  highway footage.
 - Distances are never metric. Everything is scale-relative, which is what makes it
   calibration-free and also what stops it reporting "impact in 0.8 s at 40 m".
 - Clip-level labels only, no frame-level ground truth, so the operating point is chosen on a
