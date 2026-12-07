@@ -47,6 +47,11 @@ rate weighted by how large the box already is. Alert threshold 0.33, set on a de
 | Normal clips that raise a false alert | **25%** (4/16) |
 | Held-out split: recall / precision / false-alarm rate | 0.50 / 0.80 / 0.43 |
 
+![Clip risk score by category](docs/score_by_category.png)
+
+The black bar is the median of each group and the dashed line is the alert threshold. Every
+clip's score is in `results/clip_scores.csv` if you want to check any of these numbers.
+
 Read that as: it catches roughly two thirds of near misses and one in four normal drives
 triggers an alert. That is a usable prototype and a weak detector. The honest limit is that
 clip-level labels are all this dataset has, so a "miss" may be a real failure of the score or

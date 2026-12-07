@@ -1,0 +1,109 @@
+clip,category,split,rule_score,alert_at_0.33
+Near Crash_20260113_Zyo1DICmicY_083,Near Crash,test,2.8497,yes
+Near Crash_20260113_Zyo1DICmicY_060,Near Crash,test,2.1326,yes
+Near Crash_20260106_tUVzDyp65K4_057,Near Crash,test,2.0851,yes
+Near Crash_20260113_Zyo1DICmicY_050,Near Crash,dev,2.0000,yes
+Near Crash_20260113_Zyo1DICmicY_069,Near Crash,dev,2.0000,yes
+Near Crash_20260113_Zyo1DICmicY_028,Near Crash,dev,1.9744,yes
+Near Crash_20260106_tUVzDyp65K4_024,Near Crash,dev,1.9500,yes
+Crash_20260113_Zyo1DICmicY_059,Crash,dev,1.8832,yes
+Crash_20260106_tUVzDyp65K4_002,Crash,dev,1.8380,yes
+Near Crash_20260106_tUVzDyp65K4_020,Near Crash,dev,1.6754,yes
+Near Crash_20260106_tUVzDyp65K4_047,Near Crash,dev,1.6409,yes
+Near Crash_20260106_tUVzDyp65K4_008,Near Crash,dev,1.5961,yes
+Near Crash_20260113_Zyo1DICmicY_061,Near Crash,dev,1.5747,yes
+Crash_20260106_tUVzDyp65K4_021,Crash,dev,1.4874,yes
+Crash_20260113_Zyo1DICmicY_004,Crash,dev,1.4667,yes
+Near Crash_20260106_tUVzDyp65K4_011,Near Crash,dev,1.3938,yes
+Near Crash_20260106_tUVzDyp65K4_031,Near Crash,dev,1.3817,yes
+Crash_20260106_tUVzDyp65K4_094,Crash,dev,1.3429,yes
+Near Crash_20260113_Zyo1DICmicY_070,Near Crash,test,1.3216,yes
+Near Crash_20260106_tUVzDyp65K4_035,Near Crash,test,1.3132,yes
+Normal_20260106_tUVzDyp65K4_067,Normal,test,1.2483,yes
+Near Crash_20260106_tUVzDyp65K4_063,Near Crash,dev,1.2126,yes
+Near Crash_20260113_Zyo1DICmicY_006,Near Crash,dev,1.1633,yes
+Crash_20260106_tUVzDyp65K4_043,Crash,dev,1.1202,yes
+Near Crash_20260106_tUVzDyp65K4_015,Near Crash,dev,1.1096,yes
+Near Crash_20260106_tUVzDyp65K4_071,Near Crash,dev,1.0766,yes
+Near Crash_20260106_tUVzDyp65K4_036,Near Crash,dev,1.0531,yes
+Near Crash_20260113_Zyo1DICmicY_071,Near Crash,dev,1.0453,yes
+Near Crash_20260113_Zyo1DICmicY_035,Near Crash,test,1.0433,yes
+Near Crash_20260113_Zyo1DICmicY_024,Near Crash,test,1.0052,yes
+Near Crash_20260106_tUVzDyp65K4_007,Near Crash,dev,0.9817,yes
+Near Crash_20260113_Zyo1DICmicY_051,Near Crash,dev,0.9354,yes
+Near Crash_20260106_tUVzDyp65K4_089,Near Crash,test,0.9061,yes
+Near Crash_20260113_Zyo1DICmicY_058,Near Crash,test,0.8676,yes
+Near Crash_20260106_tUVzDyp65K4_048,Near Crash,dev,0.8396,yes
+Near Crash_20260106_tUVzDyp65K4_034,Near Crash,dev,0.8318,yes
+Near Crash_20260113_Zyo1DICmicY_065,Near Crash,dev,0.8223,yes
+Normal_20260113_Zyo1DICmicY_086,Normal,dev,0.8030,yes
+Near Crash_20260106_tUVzDyp65K4_012,Near Crash,dev,0.7986,yes
+Near Crash_20260106_tUVzDyp65K4_038,Near Crash,dev,0.7772,yes
+Normal_20260113_Zyo1DICmicY_082,Normal,test,0.7303,yes
+Near Crash_20260113_Zyo1DICmicY_062,Near Crash,test,0.7126,yes
+Crash_20260113_Zyo1DICmicY_089,Crash,test,0.7068,yes
+Near Crash_20260113_Zyo1DICmicY_063,Near Crash,dev,0.6914,yes
+Near Crash_20260113_Zyo1DICmicY_047,Near Crash,dev,0.6322,yes
+Near Crash_20260106_tUVzDyp65K4_029,Near Crash,dev,0.5925,yes
+Near Crash_20260113_Zyo1DICmicY_020,Near Crash,dev,0.5450,yes
+Near Crash_20260113_Zyo1DICmicY_002,Near Crash,dev,0.5349,yes
+Near Crash_20260113_Zyo1DICmicY_078,Near Crash,dev,0.5063,yes
+Near Crash_20260106_tUVzDyp65K4_022,Near Crash,dev,0.4999,yes
+Near Crash_20260106_tUVzDyp65K4_033,Near Crash,dev,0.4726,yes
+Near Crash_20260113_Zyo1DICmicY_033,Near Crash,dev,0.4664,yes
+Near Crash_20260113_Zyo1DICmicY_080,Near Crash,dev,0.4427,yes
+Near Crash_20260113_Zyo1DICmicY_057,Near Crash,test,0.4354,yes
+Near Crash_20260106_tUVzDyp65K4_016,Near Crash,dev,0.4058,yes
+Normal_20260113_Zyo1DICmicY_066,Normal,test,0.3832,yes
+Crash_20260106_tUVzDyp65K4_009,Crash,dev,0.3782,yes
+Near Crash_20260106_tUVzDyp65K4_059,Near Crash,dev,0.3650,yes
+Near Crash_20260106_tUVzDyp65K4_019,Near Crash,dev,0.3613,yes
+Near Crash_20260113_Zyo1DICmicY_048,Near Crash,dev,0.3475,yes
+Normal_20260113_Zyo1DICmicY_027,Normal,dev,0.3205,no
+Near Crash_20260106_tUVzDyp65K4_037,Near Crash,test,0.3159,no
+Near Crash_20260106_tUVzDyp65K4_093,Near Crash,dev,0.3066,no
+Near Crash_20260106_tUVzDyp65K4_018,Near Crash,test,0.3031,no
+Near Crash_20260106_tUVzDyp65K4_045,Near Crash,test,0.2994,no
+Crash_20260106_tUVzDyp65K4_051,Crash,dev,0.2991,no
+Crash_20260106_tUVzDyp65K4_052,Crash,dev,0.2910,no
+Near Crash_20260106_tUVzDyp65K4_000,Near Crash,dev,0.2855,no
+Near Crash_20260113_Zyo1DICmicY_064,Near Crash,dev,0.2692,no
+Normal_20260106_tUVzDyp65K4_062,Normal,dev,0.2666,no
+Near Crash_20260113_Zyo1DICmicY_001,Near Crash,dev,0.2514,no
+Crash_20260113_Zyo1DICmicY_085,Crash,dev,0.2483,no
+Normal_20260113_Zyo1DICmicY_046,Normal,test,0.2428,no
+Normal_20260113_Zyo1DICmicY_010,Normal,dev,0.2373,no
+Crash_20260113_Zyo1DICmicY_034,Crash,test,0.2260,no
+Near Crash_20260113_Zyo1DICmicY_075,Near Crash,dev,0.2247,no
+Normal_20260106_tUVzDyp65K4_061,Normal,test,0.2219,no
+Near Crash_20260106_tUVzDyp65K4_068,Near Crash,test,0.2217,no
+Normal_20260106_tUVzDyp65K4_025,Normal,test,0.2099,no
+Near Crash_20260106_tUVzDyp65K4_069,Near Crash,dev,0.1933,no
+Normal_20260113_Zyo1DICmicY_074,Normal,dev,0.1930,no
+Crash_20260113_Zyo1DICmicY_003,Crash,test,0.1922,no
+Near Crash_20260106_tUVzDyp65K4_070,Near Crash,dev,0.1903,no
+Crash_20260106_tUVzDyp65K4_032,Crash,test,0.1815,no
+Near Crash_20260106_tUVzDyp65K4_027,Near Crash,dev,0.1727,no
+Near Crash_20260113_Zyo1DICmicY_026,Near Crash,dev,0.1667,no
+Near Crash_20260113_Zyo1DICmicY_017,Near Crash,dev,0.1663,no
+Near Crash_20260106_tUVzDyp65K4_087,Near Crash,test,0.1569,no
+Near Crash_20260113_Zyo1DICmicY_076,Near Crash,dev,0.1543,no
+Normal_20260113_Zyo1DICmicY_007,Normal,dev,0.1238,no
+Near Crash_20260106_tUVzDyp65K4_056,Near Crash,dev,0.1214,no
+Crash_20260106_tUVzDyp65K4_099,Crash,dev,0.1130,no
+Crash_20260106_tUVzDyp65K4_001,Crash,dev,0.1106,no
+Normal_20260106_tUVzDyp65K4_004,Normal,dev,0.0902,no
+Near Crash_20260106_tUVzDyp65K4_028,Near Crash,test,0.0832,no
+Normal_20260113_Zyo1DICmicY_056,Normal,test,0.0807,no
+Near Crash_20260106_tUVzDyp65K4_092,Near Crash,dev,0.0558,no
+Near Crash_20260106_tUVzDyp65K4_055,Near Crash,test,0.0538,no
+Near Crash_20260113_Zyo1DICmicY_038,Near Crash,dev,0.0052,no
+Crash_20260113_Zyo1DICmicY_009,Crash,dev,0.0000,no
+Near Crash_20260106_tUVzDyp65K4_042,Near Crash,dev,0.0000,no
+Near Crash_20260106_tUVzDyp65K4_044,Near Crash,test,0.0000,no
+Near Crash_20260113_Zyo1DICmicY_008,Near Crash,test,0.0000,no
+Near Crash_20260113_Zyo1DICmicY_052,Near Crash,dev,0.0000,no
+Near Crash_20260113_Zyo1DICmicY_055,Near Crash,dev,0.0000,no
+Near Crash_20260113_Zyo1DICmicY_087,Near Crash,dev,0.0000,no
+Normal_20260106_tUVzDyp65K4_098,Normal,dev,0.0000,no
+Normal_20260113_Zyo1DICmicY_021,Normal,dev,0.0000,no
