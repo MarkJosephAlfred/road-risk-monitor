@@ -91,8 +91,6 @@ right. One clear case: `egr-00915`, a close-up pickup that fills the frame, carr
 truck and a bus reference box on the same vehicle. The detector emits one truck at 0.54, so
 one of those two reference boxes can never be matched and is counted as a miss.
 
-![A close-up pickup carrying both a truck and a bus reference box](egyptian-label-vs-detection.png)
-
 The same detector scored against a person-drawn box would move, and probably down.
 
 ## Cross-check: two implementations of the same detector agree
